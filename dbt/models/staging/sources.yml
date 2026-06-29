@@ -1,0 +1,36 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: public
+    description: "Raw tables written by the Kafka consumer"
+    freshness:
+      warn_after: {count: 3, period: hour}
+      error_after: {count: 12, period: hour}
+    loaded_at_field: scraped_at
+
+    tables:
+      - name: raw_job_postings
+        description: "Raw job postings ingested from Greenhouse, Lever, GitHub Jobs"
+        columns:
+          - name: id
+            tests:
+              - unique
+              - not_null
+          - name: fingerprint
+            tests:
+              - unique
+              - not_null
+          - name: source
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['greenhouse', 'lever', 'github_jobs', 'workday']
+          - name: company
+            tests: [not_null]
+          - name: title
+            tests: [not_null]
+          - name: url
+            tests: [not_null]
+          - name: scraped_at
+            tests: [not_null]

@@ -1,0 +1,30 @@
+name: 'job_tracker'
+version: '1.0.0'
+config-version: 2
+
+profile: 'job_tracker'
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  job_tracker:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
+
+snapshots:
+  job_tracker:
+    +target_schema: snapshots
+    +strategy: check
+    +unique_key: fingerprint

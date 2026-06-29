@@ -1,0 +1,205 @@
+{
+  "title": "Job Tracker — Pipeline Health",
+  "uid": "job-tracker-health",
+  "schemaVersion": 38,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-6h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Total Job Postings",
+      "type": "stat",
+      "gridPos": { "x": 0, "y": 0, "w": 4, "h": 4 },
+      "targets": [{
+        "expr": "job_tracker_total_postings",
+        "legendFormat": "Total postings"
+      }],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "steps": [
+            { "color": "red", "value": 0 },
+            { "color": "yellow", "value": 100 },
+            { "color": "green", "value": 1000 }
+          ]}
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Unique Companies Tracked",
+      "type": "stat",
+      "gridPos": { "x": 4, "y": 0, "w": 4, "h": 4 },
+      "targets": [{
+        "expr": "job_tracker_unique_companies",
+        "legendFormat": "Companies"
+      }],
+      "fieldConfig": { "defaults": { "color": { "fixedColor": "blue", "mode": "fixed" } } }
+    },
+    {
+      "id": 3,
+      "title": "Last Scrape Age (seconds)",
+      "type": "stat",
+      "gridPos": { "x": 8, "y": 0, "w": 4, "h": 4 },
+      "targets": [{
+        "expr": "job_tracker_last_scrape_age_seconds",
+        "legendFormat": "Age"
+      }],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "thresholds": { "steps": [
+            { "color": "green", "value": 0 },
+            { "color": "yellow", "value": 3600 },
+            { "color": "red", "value": 7200 }
+          ]}
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Cache Hit Ratio",
+      "type": "gauge",
+      "gridPos": { "x": 12, "y": 0, "w": 4, "h": 4 },
+      "targets": [{
+        "expr": "job_tracker_cache_hit_ratio",
+        "legendFormat": "Hit ratio"
+      }],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0, "max": 1, "unit": "percentunit",
+          "thresholds": { "steps": [
+            { "color": "red", "value": 0 },
+            { "color": "yellow", "value": 0.5 },
+            { "color": "green", "value": 0.8 }
+          ]}
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "Active WebSocket Connections",
+      "type": "stat",
+      "gridPos": { "x": 16, "y": 0, "w": 4, "h": 4 },
+      "targets": [{
+        "expr": "job_tracker.websocket.active_connections",
+        "legendFormat": "WS clients"
+      }],
+      "fieldConfig": { "defaults": { "color": { "fixedColor": "purple", "mode": "fixed" } } }
+    },
+    {
+      "id": 6,
+      "title": "Postings by Source (over time)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "targets": [{
+        "expr": "job_tracker_postings_by_source",
+        "legendFormat": "{{ source }}"
+      }],
+      "fieldConfig": {
+        "defaults": { "custom": { "lineWidth": 2, "fillOpacity": 10 } }
+      }
+    },
+    {
+      "id": 7,
+      "title": "CDC Change Events",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "targets": [{
+        "expr": "rate(job_tracker_change_log_total[5m]) * 60",
+        "legendFormat": "Changes/min"
+      }],
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "lineWidth": 2, "fillOpacity": 10 },
+          "color": { "fixedColor": "orange", "mode": "fixed" }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "API Request Latency p95 (ms)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 12, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, rate(job_tracker.search.latency_ms_bucket[5m]))",
+          "legendFormat": "Search p95"
+        },
+        {
+          "expr": "histogram_quantile(0.50, rate(job_tracker.search.latency_ms_bucket[5m]))",
+          "legendFormat": "Search p50"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "ms", "custom": { "lineWidth": 2 } }
+      }
+    },
+    {
+      "id": 9,
+      "title": "Scrape Duration p95 by Source (ms)",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 12, "w": 12, "h": 8 },
+      "targets": [{
+        "expr": "histogram_quantile(0.95, rate(job_tracker.scrape.duration_ms_bucket[5m]))",
+        "legendFormat": "{{ source }} p95"
+      }],
+      "fieldConfig": {
+        "defaults": { "unit": "ms", "custom": { "lineWidth": 2 } }
+      }
+    },
+    {
+      "id": 10,
+      "title": "Cache Activity",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 20, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "rate(job_tracker_cache_hits_total[5m]) * 60",
+          "legendFormat": "Hits/min"
+        },
+        {
+          "expr": "rate(job_tracker_cache_misses_total[5m]) * 60",
+          "legendFormat": "Misses/min"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Active Cache Keys",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 20, "w": 12, "h": 8 },
+      "targets": [{
+        "expr": "job_tracker_active_cache_keys",
+        "legendFormat": "Keys in Redis"
+      }],
+      "fieldConfig": {
+        "defaults": { "color": { "fixedColor": "teal", "mode": "fixed" } }
+      }
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "source",
+        "type": "query",
+        "query": "label_values(job_tracker_postings_by_source, source)",
+        "refresh": 2,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*"
+      }
+    ]
+  },
+  "annotations": {
+    "list": [{
+      "name": "Scrape runs",
+      "datasource": "Prometheus",
+      "expr": "changes(job_tracker_total_postings[1m]) > 0",
+      "step": "60s",
+      "titleFormat": "Scrape completed",
+      "tagKeys": "source"
+    }]
+  }
+}

@@ -1,0 +1,12 @@
+job_tracker:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: 5432
+      user: jobtracker
+      password: jobtracker
+      dbname: jobtracker
+      schema: public
+      threads: 4

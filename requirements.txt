@@ -1,0 +1,56 @@
+# HTTP
+httpx==0.27.0
+
+# Kafka
+aiokafka==0.11.0
+
+# Postgres
+asyncpg==0.29.0
+
+# Redis
+redis==5.0.4
+
+# Validation
+pydantic==2.7.1
+
+# Orchestration
+prefect>=3,<4
+# ── Phase 2: Lake + dbt ───────────────────────────────────────────────────
+pyiceberg[duckdb,pyarrow]>=0.7.1
+duckdb==0.10.3
+pyarrow>=17.0.0
+dbt-core>=1.8,<1.12
+dbt-postgres>=1.8,<1.12
+click>=8.0,<8.2
+protobuf>=3.19,<5.0
+sqlalchemy==2.0.30
+# ── Phase 3: Streaming ────────────────────────────────────────────────────
+confluent-kafka==2.4.0
+fastavro==1.9.4
+
+# ── Phase 4: API ──────────────────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]>=0.27.0,<0.29.0
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+celery==5.4.0
+pgvector==0.3.2
+sentence-transformers==3.0.1   # optional: pip install separately (large)
+
+# Dev / testing
+pytest==8.2.0
+pytest-asyncio==0.23.6
+httpx==0.27.0   # for TestClient
+
+
+opentelemetry-api==1.25.0
+opentelemetry-sdk==1.25.0
+opentelemetry-exporter-otlp==1.25.0
+opentelemetry-instrumentation-fastapi==0.46b0
+opentelemetry-instrumentation-asyncpg==0.46b0
+
+
+pandas==2.2.2
+
+griffe<1.0

@@ -1,0 +1,55 @@
+version: 2
+
+models:
+    - name: stg_job_postings
+      description: "Cleaned staging view over raw_job_postings. Light transforms only — no aggregation."
+      columns:
+          - name: fingerprint
+            tests: [unique, not_null]
+          - name: source
+            tests:
+                - not_null
+                - accepted_values:
+                      values: ["greenhouse", "lever", "github_jobs", "workday"]
+          - name: company
+            tests: [not_null]
+          - name: title
+            tests: [not_null]
+          - name: seniority_guess
+            tests:
+                - accepted_values:
+                      values: ["senior", "lead", "intern", "junior", "mid"]
+
+    - name: fct_job_postings
+      description: >
+          Main fact table. Incremental — only processes new rows on each dbt run.
+          Enriched with tech stack flags and seniority classification.
+      columns:
+          - name: fingerprint
+            tests: [unique, not_null]
+          - name: source
+            tests: [not_null]
+          - name: company
+            tests: [not_null]
+          - name: title
+            tests: [not_null]
+          - name: scraped_at
+            tests: [not_null]
+
+    - name: dim_companies
+      description: "One row per company. Hiring velocity, role counts, source breakdown."
+      columns:
+          - name: company
+            tests: [unique, not_null]
+          - name: total_open_roles
+            tests: [not_null]
+
+    - name: fct_daily_stats
+      description: "Daily aggregates per source. Used for pipeline health dashboards."
+      columns:
+          - name: stat_date
+            tests: [not_null]
+          - name: source
+            tests: [not_null]
+          - name: total_jobs
+            tests: [not_null]

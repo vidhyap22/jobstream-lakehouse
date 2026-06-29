@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "JobChange",
+  "namespace": "com.jobtracker.cdc",
+  "doc": "A detected change to an existing job posting (CDC event).",
+  "fields": [
+    {"name": "fingerprint",    "type": "string",   "doc": "Identifies which posting changed"},
+    {"name": "company",        "type": "string"},
+    {"name": "title",          "type": "string"},
+    {"name": "field_changed",  "type": "string",   "doc": "Which field changed: salary_raw | location | remote | title | url"},
+    {"name": "old_value",      "type": ["null", "string"], "default": null},
+    {"name": "new_value",      "type": ["null", "string"], "default": null},
+    {"name": "detected_at",    "type": "long",     "logicalType": "timestamp-micros"},
+    {"name": "source",         "type": "string"}
+  ]
+}
